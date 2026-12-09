@@ -1,13 +1,14 @@
 from django.db import models
+from unidecode import unidecode
+
 
 # Create your models here.
 class Categories(models.Model):
-    title = models.TextField(max_length=255, verbose_name='Category')
-    name = models.TextField(max_length=255, verbose_name='Displayed title on the website')
+    title = models.CharField(max_length=255, verbose_name='Category')
     slug = models.SlugField(max_length=255, unique=True, db_index=True)
 
-
-    added_at = models.DateTimeField(auto_created=True)
+    name = models.CharField(max_length=255, verbose_name='Displayed title on the website')
+    added_at = models.DateTimeField(auto_now_add=True)
 
 
 
@@ -27,14 +28,19 @@ class Categories(models.Model):
 
 
 async def get_categories():
-    pass
+    return [category async for category in Categories.objects.all().values()]
 
 
 class Words(models.Model):
     category = models.ForeignKey(Categories, on_delete=models.PROTECT)
-    word = models.TextField(max_length=255)
 
-    added_at = models.DateTimeField(auto_created=True)
+    word = models.CharField(max_length=255)
+    translated = models.CharField(max_length=255)
+    transcription = models.CharField(max_length=255)
+
+    is_learned = models.BooleanField(default=False)
+    added_at = models.DateTimeField(auto_now_add=True)
+
 
     class Meta:
         verbose_name = 'Word'
@@ -42,4 +48,15 @@ class Words(models.Model):
 
 
     def __str__(self):
-        return f'{self.category} - {self.word}'
+        return f'{self.category} - {self.word} - {self.translated}'
+
+
+    def save(self, *args, **kwargs):
+        self.transcription = unidecode(self.word) if self.word else ''
+        super().save(*args, **kwargs)
+
+
+
+
+async def get_words_by_group(category):
+    return [word async for word in Words.objects.filter(category__slug=category).select_related('category')]
