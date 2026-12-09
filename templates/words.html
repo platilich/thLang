@@ -7,15 +7,20 @@
 <body>
 
 {% for word in words %}
+    <div>
+        <p>{{ word.word }}</p>
+        <p>{{ word.translated }}</p>
+        <p>{{ word.transcription }}</p>
+        <p>{{ word.added_at }}</p>
 
-    <p>{{ word.word }}</p>
-    <p>{{ word.translated }}</p>
-    <p>{{ word.transcription }}</p>
-    <p>{{ word.added_at }}</p>
-    <p>{{ word.is_learned }}</p>
-
-
-
+        <form method="post" action="{% url 'set_word_learned' word.id %}">
+            {% csrf_token %}
+            <label>
+                <input type="checkbox" name="is_learned" {% if word.is_learned %}checked{% endif %} onchange="this.form.submit()">
+                I know
+            </label>
+        </form>
+    </div>
 {% endfor %}
 
 </body>

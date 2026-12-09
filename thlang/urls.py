@@ -16,11 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from words.views import home, words_by_category
+from words.views import home, set_word_learned, words_by_category
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', home),
-    path('category/<slug:slug>/', words_by_category)
+    path('category/<slug:slug>/', words_by_category, name='words_by_category'),
+    path('words/<int:word_id>/learned/', set_word_learned, name='set_word_learned'),
 ]
