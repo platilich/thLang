@@ -13,6 +13,7 @@
         <p>{{ word.transcription }}</p>
         <p>{{ word.added_at }}</p>
 
+
         <form method="post" action="{% url 'set_word_learned' word.id %}">
             {% csrf_token %}
             <label>

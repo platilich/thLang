@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Count, Q
 from unidecode import unidecode
 
 
@@ -28,7 +29,15 @@ class Categories(models.Model):
 
 
 async def get_categories():
-    return [category async for category in Categories.objects.all().values()]
+    categories = Categories.objects.annotate(
+        total_words=Count("words"),
+        learned_words=Count("words", filter=Q(words__is_learned=True)),
+
+    ).values(
+        "id", "title", "slug", "name", "added_at", "total_words", "learned_words"
+    )
+
+    return [category async for category in categories]
 
 
 class Words(models.Model):

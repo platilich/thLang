@@ -7,7 +7,6 @@ from words.models import Words, get_categories, get_words_by_group
 async def home(request):
     categories = await get_categories()
 
-
     return render(request, template_name='index.html', context={'categories': categories})
 
 
