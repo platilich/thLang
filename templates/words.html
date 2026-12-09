@@ -8,7 +8,12 @@
 
 {% for word in words %}
 
-{{ word.word }}
+    <p>{{ word.word }}</p>
+    <p>{{ word.translated }}</p>
+    <p>{{ word.transcription }}</p>
+    <p>{{ word.added_at }}</p>
+    <p>{{ word.is_learned }}</p>
+
 
 
 {% endfor %}

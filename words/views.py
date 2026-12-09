@@ -4,10 +4,10 @@ from django.shortcuts import render
 
 # Create your views here.
 async def home(request):
-    data = await get_categories()
+    categories = await get_categories()
 
 
-    return render(request, template_name='index.html', context={'data': data})
+    return render(request, template_name='index.html', context={'categories': categories})
 
 
 
