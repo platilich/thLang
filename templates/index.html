@@ -9,11 +9,11 @@
 
                 <div class="card__main">
                     <p class="card__main__title">{{ category.name }}</p>
-                    <p class="card__main__status">Learned: {{ category.learned_words }}/{{ category.total_words }}</p>
+                    <p class="card__main__status">Выучено: {{ category.learned_words }}/{{ category.total_words }}</p>
                 </div>
 
                 <div class="card__footer">
-                    <a class="card__footer_button" href="/category/{{ category.slug }}">Open</a>
+                    <a class="card__footer_button" href="/category/{{ category.slug }}">Открыть</a>
                 </div>
             </div>
         {% endfor %}

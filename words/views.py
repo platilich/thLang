@@ -2,7 +2,6 @@ from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import redirect, render
 from words.models import Words, get_categories, get_words_by_group
 
-
 # Create your views here.
 async def home(request):
     categories = await get_categories()
