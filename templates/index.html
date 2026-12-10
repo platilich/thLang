@@ -3,17 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
-    <link rel="stylesheet" href="{% static "css/style.css" %}">
+    <link rel="stylesheet" href='{% static "css/style.css" %}'>
 </head>
 <body>
 
+<header>
+    <h1>thLang</h1>
+</header>
 
-{% for category in categories %}
-    <a href="/category/{{ category.slug }}">{{ category.name }}</a>
+<main>
+    <div class="grid_cards">
+        {% for category in categories %}
+            <div class="card">
+                <a href="/category/{{ category.slug }}">{{ category.name }}</a>
 
-    <p>Выучено: {{ category.learned_words }}/{{ category.total_words }}</p>
-    <p>{{ category.added_at }}</p>
+                <p>Выучено: {{ category.learned_words }}/{{ category.total_words }}</p>
+                <p>{{ category.added_at }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</main>
 
-{% endfor %}
+<footer>
+    <p>thLang</p>
+    <a href="https://github.com/platilich/" id="github">GitHub</a>
+
+</footer>
 
 </body>

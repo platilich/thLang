@@ -1,3 +1,128 @@
-body {
-    background-color: #69b396;
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
 }
+
+
+
+:root {
+    --bg: #faf8f3;
+    --main: #fffef9;
+    --el: #5a4a42;
+
+    --text-primary: #342820;
+    --text-secondary: #84766d;
+
+    --header-bg: #f1ece3;
+    --header-text: #4a3b32;
+
+    --footer-bg: #e9e1d6;
+    --footer-text: #5a4a42;
+
+    --card-bg: #eee7dc;
+    --card-radius: 8px;
+    --card-text: #342820;
+    --card-date: #84766d;
+    --card-learned: #6f8061;
+}
+
+
+
+
+body {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto;
+
+
+    background-color: var(--bg);
+
+    height: 100vh;
+
+    width: 1100px;
+
+
+
+    font-family: 'Comfortaa', sans-serif;
+}
+
+
+
+header {
+    width: 1100px;
+
+    padding: 1%;
+
+    background-color: var(--header-bg);
+    color: var(--header-text);
+
+}
+
+
+main {
+    width: 1100px;
+
+
+    background: var(--main);
+    backdrop-filter: blur(10px);
+
+
+    align-items: center;
+
+
+    color: var(--el);
+
+    padding: 3%;
+
+
+    flex: 1;
+
+}
+
+
+.grid_cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+}
+
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+
+    border-radius: var(--card-radius);
+    background-color: var(--card-bg);
+    color: var(--card-text);
+
+
+    padding: 1%;
+
+}
+
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1%;
+
+    width: 1100px;
+
+    background-color: var(--footer-bg);
+    color: var(--footer-text)
+
+}
+
+
+#github {
+    cursor: pointer;
+    color: var(--footer-text);
+}
+

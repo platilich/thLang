@@ -1,11 +1,18 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
+<header>
+    <a href="/">thLang</a>
+</header>
+
+<main>
 {% for word in words %}
     <div>
         <p>{{ word.word }}</p>
@@ -23,6 +30,9 @@
         </form>
     </div>
 {% endfor %}
+</main>
+
+<footer>thLang</footer>
 
 </body>
 </html>
