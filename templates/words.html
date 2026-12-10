@@ -1,38 +1,38 @@
-<!DOCTYPE html>
-{% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-
-<header>
-    <a href="/">thLang</a>
-</header>
-
-<main>
-{% for word in words %}
-    <div>
-        <p>{{ word.word }}</p>
-        <p>{{ word.translated }}</p>
-        <p>{{ word.transcription }}</p>
-        <p>{{ word.added_at }}</p>
+{% extends 'base.html' %}
 
 
-        <form method="post" action="{% url 'set_word_learned' word.id %}">
-            {% csrf_token %}
-            <label>
-                <input type="checkbox" name="is_learned" {% if word.is_learned %}checked{% endif %} onchange="this.form.submit()">
-                I know
-            </label>
-        </form>
+{% block main_content %}
+    <div class="list_words">
+        <a class="back_btn" href="/">Back</a>
+
+        <table>
+            <thead>
+                <tr class="table__header">
+                    <th>Word</th>
+                    <th>Translation</th>
+                    <th>Transcription</th>
+                    <th>Is learned</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for word in words %}
+                    <tr class="table__main">
+                        <th>{{ word.word }}</th>
+                        <th>{{ word.translated }}</th>
+                        <th>{{ word.transcription }}</th>
+
+                        <th>
+                            <form method="post" action="{% url 'set_word_learned' word.id %}">
+                                {% csrf_token %}
+                                <label>
+                                    <input type="checkbox" name="is_learned" {% if word.is_learned %}checked{% endif %} onchange="this.form.submit()">
+                                    I know
+                                </label>
+                            </form>
+                        </th>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
-{% endfor %}
-</main>
-
-<footer>thLang</footer>
-
-</body>
-</html>
+{% endblock %}

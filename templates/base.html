@@ -1,0 +1,27 @@
+{% load static %}
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>thLang</title>
+    <link rel="stylesheet" href='{% static "css/style.css" %}'>
+</head>
+
+
+<body>
+    <header>
+        <h1>thLang</h1>
+    </header>
+
+
+    <main>
+        {% block main_content %}{% endblock %}
+    </main>
+
+
+    <footer>
+        <p>thLang</p>
+        <a id="github" href="https://github.com/platilich" target="_blank">GitHub</a>
+    </footer>
+
+</body>

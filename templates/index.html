@@ -1,33 +1,21 @@
-{% load static %}
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href='{% static "css/style.css" %}'>
-</head>
-<body>
 
-<header>
-    <h1>thLang</h1>
-</header>
-
-<main>
+{% block main_content %}
     <div class="grid_cards">
         {% for category in categories %}
             <div class="card">
-                <a href="/category/{{ category.slug }}">{{ category.name }}</a>
+                <div class="card__header"></div>
 
-                <p>Выучено: {{ category.learned_words }}/{{ category.total_words }}</p>
-                <p>{{ category.added_at }}</p>
+                <div class="card__main">
+                    <p class="card__main__title">{{ category.name }}</p>
+                    <p class="card__main__status">Learned: {{ category.learned_words }}/{{ category.total_words }}</p>
+                </div>
+
+                <div class="card__footer">
+                    <a class="card__footer_button" href="/category/{{ category.slug }}">Open</a>
+                </div>
             </div>
         {% endfor %}
     </div>
-</main>
-
-<footer>
-    <p>thLang</p>
-    <a href="https://github.com/platilich/" id="github">GitHub</a>
-
-</footer>
-
-</body>
+{% endblock %}
