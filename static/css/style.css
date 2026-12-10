@@ -8,27 +8,34 @@
 
 
 :root {
-    --bg: #faf8f3;
-    --main: #fffef9;
-    --el: #5a4a42;
+    --bg: #181818;
+    --main: #1f1f1f;
+    --el: #e7e7e7;
 
-    --text-primary: #3a332d;
-    --text-secondary: #504842;
-    --text-btn: #dad5ce;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a1a1a1;
+    --text-btn: #ffffff;
 
-    --header-bg: #f1ece3;
-    --header-text: #4a3b32;
+    --header-bg: #181818;
+    --header-text: #f5f5f5;
 
-    --footer-bg: #e9e1d6;
-    --footer-text: #5a4a42;
+    --footer-bg: #1f1f1f;
+    --footer-text: #a1a1a1;
 
-    --card-bg: #eee7dc;
-    --card-text: #342820;
-    --card-border: #635247;
-    --card-learned: #6f8061;
+    --card-bg: #262626;
+    --card-bg-hover: #2A2A2A;
+    --card-text: #f2f2f2;
+    --card-border: #383838;
+    --card-learned: #ff5a4f;
 
+    --accent: #ff5a4f;
+    --accent-hover: #e64b42;
+    --table-header-bg: #2b2b2b;
+    --table-row-bg: #222222;
+    --table-border: #363636;
+    --table-text: #d4d4d4;
 
-    --radius: 4px;
+    --radius: 16px;
 }
 
 
@@ -61,9 +68,13 @@ header {
     width: 1100px;
 
     padding: 1%;
+    margin: 2%;
 
-    background-color: var(--header-bg);
+    background-color: var(--main);
     color: var(--header-text);
+
+
+
 
 
 }
@@ -83,8 +94,6 @@ main {
     color: var(--el);
 
     padding: 3%;
-
-
     flex: 1;
 
 }
@@ -96,6 +105,8 @@ main {
     grid-auto-rows: minmax(180px, auto);
 
     gap: 3%;
+    padding-bottom: 3%;
+
 }
 
 
@@ -110,12 +121,15 @@ main {
     border-radius: var(--radius);
     background-color: var(--card-bg);
     color: var(--card-text);
+
     border: 1px solid var(--card-border);
 
+    transition: 0.5s;
     padding: 5%;
+}
 
-
-
+.card:hover {
+    background-color: var(--card-bg-hover);
 }
 
 
@@ -142,30 +156,37 @@ main {
 
     margin-top: auto;
 
+
+
 }
 
 
 .card__footer_button {
+    display: flex;
     justify-content: center;
 
-
-    background-color: var(--el);
+    background-color: var(--accent);
     color: var(--text-btn);
     text-decoration: none;
 
     border-radius: var(--radius);
 
 
-    width: 80%;
+    width: 100px;
 
     padding: 2%;
 
+    transition: background-color 180ms ease;
+}
 
+.card__footer_button:hover,
+.back_btn:hover {
+    background-color: var(--accent-hover);
 }
 
 
 .back_btn {
-    background-color: var(--el);
+    background-color: var(--accent);
     color: var(--text-btn);
 
     text-align: center;
@@ -174,7 +195,7 @@ main {
     text-decoration: none;
 
 
-    border-radius: var(--radius);
+    border-radius: 999px;
     margin: 0 0 1% 0;
     width: 6%;
     padding: 1%;
@@ -192,23 +213,27 @@ table {
 
 .table__header th {
     padding: 12px 16px;
-    color: #344054;
+    color: var(--text-primary);
     font-weight: 700;
     font-size: 13px;
     text-align: left;
-    background: #e9edf2;
-    border-bottom: 2px solid #d5dce5;
+    background: var(--table-header-bg);
+    border-bottom: 2px solid var(--table-border);
 }
 
 
 .table__main th {
     padding: 12px 16px;
-    color: #48515e;
+    color: var(--table-text);
     font-weight: 400;
     font-size: 14px;
     text-align: left;
-    background: transparent;
-    border-bottom: 1px solid #dfe3e8;
+    background: var(--table-row-bg);
+    border-bottom: 1px solid var(--table-border);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
 }
 
 .table__header th:nth-child(1),
@@ -242,7 +267,7 @@ table {
     flex-direction: column;
 
     background: var(--card-bg);
-    padding: 1%;
+    padding: 3%;
 
 
 
@@ -264,6 +289,7 @@ footer {
     display: flex;
     justify-content: space-between;
     padding: 1%;
+    margin: 2%;
 
     width: 1100px;
 
@@ -278,4 +304,3 @@ footer {
     color: var(--footer-text);
     text-decoration: none;
 }
-
